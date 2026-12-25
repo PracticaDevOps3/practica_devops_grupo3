@@ -45,6 +45,8 @@ Si un dato no cumple la validación, la API responde `422 Unprocessable Entity`.
 | GET    | `/estudiantes/{estudiante_id}` | Devuelve un estudiante por su `id` | 200, 404 |
 | POST   | `/estudiantes`               | Crea un estudiante               | 201, 422 |
 | DELETE | `/estudiantes/{estudiante_id}` | Elimina un estudiante por su `id` | 204, 404 |
+| PUT    | `/estudiantes/{estudiante_id}` | Actualiza un estudiante por su `id` | 200, 404, 422 |
+
 
 La documentación interactiva generada por FastAPI está en `/docs` (Swagger UI) y en `/redoc`.
 
@@ -138,4 +140,4 @@ pytest
 - Revisar código de rama feature/logic realizar cambios en la rama para crear .gitignore , borrado de caches y algunos ajustes en fichero de dependencias
 - Creación del fichero README.md
 - Creación de rama feature/ci-integracion con el fichero de pipeline de construcción: se lanza al hacer push a main y publica en Docker Hub.
-- Realiza nueva rama feature/cambio1-codigo con cambios para probar el pipeline
+- Realiza nueva rama feature/cambio1-codigo con nuevo endpoint put para probar el pipeline
