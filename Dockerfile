@@ -1,5 +1,5 @@
 #   Crear Dockerfile para la aplicación FastAPI
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 #   Crear usuario no-root para seguridad
 RUN useradd -m -u 1000 appuser

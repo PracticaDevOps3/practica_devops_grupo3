@@ -66,7 +66,7 @@ curl -X POST http://localhost:8080/estudiantes \
 
 ### `Dockerfile`
 
-- Imagen base `python:3.11-slim`.
+- Imagen base `python:3.13-slim`.
 - Crea un usuario sin privilegios (`appuser`, UID 1000) y ejecuta la aplicación con él.
 - Instala las dependencias de `requirements.txt` sin caché de pip y copia el código en `/app`.
 - Expone el puerto **8080** y arranca la aplicación con `uvicorn main:app --host 0.0.0.0 --port 8080`.
