@@ -61,3 +61,11 @@ def test_missing_field_returns_422(client, field):
     data = {"nombre": "Ana Pérez", "email": "ana@example.com", "edad": 25}
     del data[field]
     assert client.post("/estudiantes", json=data).status_code == 422
+
+def test_update_student(client):
+    student = create_student(client).json()
+    data = {"nombre": "Ana García", "email": "ana.garcia@example.com", "edad": 26}
+    response = client.put(f"/estudiantes/{student['id']}", json=data)
+    assert response.status_code == 200
+    assert response.json() == {"id": student["id"], **data}
+    assert client.get(f"/estudiantes/{student['id']}").json() == {"id": student["id"], **data}    
