@@ -7,6 +7,7 @@ import logging
 
 import os
 import pymongo
+from pymongo import ReturnDocument
 import uuid
 
 # Configuración logging
@@ -78,6 +79,23 @@ def eliminar_estudiante(estudiante_id: str):
     if result.deleted_count == 0:
         logger.warning(f"No se ha encontrado al estudiante {estudiante_id}")
         raise HTTPException( status_code=404, detail="Student not found")
+
+# PUT: actualizar estudiante
+@app.put("/estudiantes/{estudiante_id}", response_model=EstudianteResponse)
+def actualizar_estudiante(estudiante_id: str, estudiante: EstudianteCreate):
+    logger.info(f"Actualizando estudiante {estudiante_id}")
+    stud_data = collection.find_one_and_update(
+        {"id": estudiante_id},
+        {"$set": estudiante.model_dump()},
+        projection={"_id": 0},
+        return_document=ReturnDocument.AFTER,
+    )
+    if not stud_data:
+        logger.warning(f"No se ha encontrado al estudiante {estudiante_id}")
+        raise HTTPException(status_code=404, detail="Student not found")
+    logger.info(f"Estudiante {estudiante_id} actualizado correctamente")
+    return stud_data
+
 
 @app.get("/")
 def root():
