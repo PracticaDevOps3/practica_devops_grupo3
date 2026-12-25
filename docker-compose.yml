@@ -1,0 +1,42 @@
+# Docker Compose moderno - No se requiere el campo 'version'
+
+services:
+  #   Definir servicio de aplicación FastAPI
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  #   Definir servicio de base de datos
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_vol:/data/db
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+#   Definir red personalizada
+networks:
+  app-network:
+    driver: bridge
+
+#   Definir volumen con nombre personalizado
+volumes:
+  mongo_vol:
+    name: my_database_volume
