@@ -1,5 +1,7 @@
-fastapi[standard]
-sqlalchemy
-psycopg2-binary
-pydantic
-pymongo
+fastapi[standard]==0.168.4
+sqlalchemy==2.1.10
+psycopg2-binary==2.9.13
+pydantic==2.14.4
+pymongo==4.20.3
+pytest==9.2.0
+mongomock==4.3.0

@@ -1,7 +1,7 @@
 # Docker Compose moderno - No se requiere el campo 'version'
 
 services:
-  # TODO: Definir servicio de aplicación FastAPI
+  #   Definir servicio de aplicación FastAPI
   app:
     build:
       context: .
@@ -17,7 +17,7 @@ services:
       - app-network
     restart: unless-stopped
 
-  # TODO: Definir servicio de base de datos
+  #   Definir servicio de base de datos
   mongo:
     image: mongo:7
     volumes:
@@ -31,12 +31,12 @@ services:
       timeout: 5s
       retries: 5
 
-# TODO: Definir red personalizada
+#   Definir red personalizada
 networks:
   app-network:
     driver: bridge
 
-# TODO: Definir volumen con nombre personalizado
+#   Definir volumen con nombre personalizado
 volumes:
   mongo_vol:
     name: my_database_volume
