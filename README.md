@@ -145,3 +145,5 @@ pytest
 ### Álvaro
 
 - Creación de la rama feature/cd-integracion con el fichero de pipeline de despliegue: se lanza al hacer push a main.
+- Creación del repositorio en Dockerhub.
+- Creación de variables de entorno para Dockerhub.
