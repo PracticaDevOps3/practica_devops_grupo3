@@ -141,3 +141,7 @@ pytest
 - Creación del fichero README.md
 - Creación de rama feature/ci-integracion con el fichero de pipeline de construcción: se lanza al hacer push a main y publica en Docker Hub.
 - Realiza nueva rama feature/cambio1-codigo con nuevo endpoint put para probar el pipeline
+
+### Álvaro
+
+- Creación de la rama feature/cd-integracion con el fichero de pipeline de despliegue: se lanza al hacer push a main.
