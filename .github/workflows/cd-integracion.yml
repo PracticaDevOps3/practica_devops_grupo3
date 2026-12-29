@@ -1,4 +1,4 @@
-# Autor: Álvaro
+# Autor: Álvaro José Álvarez Arranz
 # Pipeline de despliegue: se ejecuta al realizar un pull-request.
 # Publica la imagen en Dockerhub.
 name: CD Pipeline de Despliegue
