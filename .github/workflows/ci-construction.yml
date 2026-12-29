@@ -1,7 +1,7 @@
 # Autor: Álvaro José Álvarez Arranz
-# Pipeline de despliegue: se ejecuta al realizar un pull-request.
+# Pipeline de construcción: se ejecuta al realizar push/merge a la rama main.
 # Publica la imagen en Dockerhub.
-name: CD Pipeline de Despliegue
+name: Build y publicación de imagen Docker
 
 on:
   push:

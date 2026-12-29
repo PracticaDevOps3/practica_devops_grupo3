@@ -1,21 +1,34 @@
 # Práctica DevOps – Grupo 3
 
+Repositorio: https://github.com/PracticaDevOps3/practica_devops_grupo3
+Participantes: Álvaro Álvarez, Raúl Martín, Moisés Gómez e Ignacio Vellella
+
+## Configuración del repositorio:
+- No se puede publicar directamente a la rama main, es necesario hacerlo a través de una Pull Request y que al menos una persona la apruebe. Además, es necesario que todas las Actions terminen de manera satisfactoria para poder mergear a main.
+
+## Contenido
+
 API REST de tipo CRUD para gestionar **estudiantes**, hecha con **FastAPI** y con **MongoDB** como base de datos. La aplicación se empaqueta en un contenedor Docker y se levanta junto a MongoDB con Docker Compose. Incluye tests automáticos con `pytest` que no necesitan una base de datos real.
 
 ## Estructura del proyecto
 
 ```
 .
+├── .github/
+│   └── workflows/
+│       ├── ci_construction.yml       # CI: Publica la imagen en Docker Hub al integrar en main
+│       └── ci-integration.yml        # CI: tests y build de la imagen en cada PR a main
+├── tests/
+│   ├── conftest.py      # Fixture con un MongoDB simulado (mongomock)
+│   └── test_main.py     # Tests de los endpoints
 ├── main.py              # Aplicación FastAPI (endpoints, modelos y conexión a MongoDB)
 ├── requirements.txt     # Dependencias de Python (versiones fijadas, incluye las de test)
 ├── Dockerfile           # Imagen de la aplicación
 ├── docker-compose.yml   # Orquestación: app + MongoDB
 ├── .dockerignore        # Archivos que no se copian a la imagen
 ├── .gitignore
-├── .gitattributes
-└── tests/
-    ├── conftest.py      # Fixture con un MongoDB simulado (mongomock)
-    └── test_main.py     # Tests de los endpoints
+└── .gitattributes
+```
 ```
 
 ## La aplicación (`main.py`)
@@ -134,10 +147,17 @@ pytest
 - Crear organización y permisos a los compentes 
 - Crear el código de la aplicación
 - Crear la rama feature/logic y generar pull resquest inicial
+- Revisión PRs
+- Documentación
 
 ### Moisés
 
 - Revisar código de rama feature/logic realizar cambios en la rama para crear .gitignore , borrado de caches y algunos ajustes en fichero de dependencias
 - Creación del fichero README.md
-- Creación de rama feature/ci-integracion con el fichero de pipeline de construcción: se lanza al hacer push a main y publica en Docker Hub.
+- Creación de rama feature/ci-integracion con el fichero de pipeline de integración: se ejecutan los tests y comprueba la construcción de la rama Docker
 - Realiza nueva rama feature/cambio1-codigo con nuevo endpoint put para probar el pipeline
+
+### Álvaro
+- Creación de la rama feature/cd-integracion con el fichero de pipeline de construcción: se lanza al hacer push a main.
+- Creación del repositorio en [Dockerhub]{https://hub.docker.com/repository/docker/donettello/practica_devops_grupo3/general}.
+- Creación de variables de entorno para Dockerhub.
