@@ -159,5 +159,9 @@ pytest
 
 ### Álvaro
 - Creación de la rama feature/cd-integracion con el fichero de pipeline de construcción: se lanza al hacer push a main.
-- Creación del repositorio en [Dockerhub]{https://hub.docker.com/repository/docker/donettello/practica_devops_grupo3/general}.
+- Creación del repositorio en [Dockerhub]{https://hub.docker.com/r/donettello/practica_devops_grupo3}.
 - Creación de variables de entorno para Dockerhub.
+
+### Raúl
+- Creación de la rama feature/cd-deploy con el fichero de despliegue: se lanza de manera manual desde actions 
+- Despliega la imagen de Docker Hub en Azure Container Apps.
