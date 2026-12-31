@@ -3,6 +3,11 @@
 Repositorio: https://github.com/PracticaDevOps3/practica_devops_grupo3
 Participantes: Álvaro Álvarez, Raúl Martín, Moisés Gómez e Ignacio Vellella
 
+## Metodología de Trabajo y Problemas
+Nos hemos reunido periodicamente para coordinardos y repartir las tareas. También se han mantenido conversaciones por whatsApp para actualizar el estado de las tareas.
+
+No hemos identificado ningún problema durante la realización del ejercicio.
+
 ## Configuración del repositorio:
 - No se puede publicar directamente a la rama main, es necesario hacerlo a través de una Pull Request y que al menos una persona la apruebe. Además, es necesario que todas las Actions terminen de manera satisfactoria para poder mergear a main.
 
