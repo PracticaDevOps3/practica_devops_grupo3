@@ -23,6 +23,7 @@ API REST de tipo CRUD para gestionar **estudiantes**, hecha con **FastAPI** y co
 │   └── workflows/
 │       ├── ci_construction.yml       # CI: Publica la imagen en Docker Hub al integrar en main
 │       └── ci-integration.yml        # CI: tests y build de la imagen en cada PR a main
+│       └── deploy.yml                # CD: Despliega la imagen de Docker Hub en Azure Container Apps.
 ├── tests/
 │   ├── conftest.py      # Fixture con un MongoDB simulado (mongomock)
 │   └── test_main.py     # Tests de los endpoints
